@@ -21,6 +21,9 @@
 
 void VectorInput(std::vector<std::vector<int>>* InTriangleValues);
 int solution(std::vector<std::vector<int>> triangle);
+void PrintVector(std::vector<std::vector<int>> Intriangle);
+void ZeroTriangle(std::vector<std::vector<int>> &Intriangle);
+int FindMaxNumber(std::vector<std::vector<int>>& Intriangle);
 
 int main()
 {
@@ -60,18 +63,75 @@ void VectorInput(std::vector<std::vector<int>>* InTriangleValues)
 int solution(std::vector<std::vector<int>> triangle)
 {
     int answer = 0;
+    std::vector<std::vector<int>> DPTriangle;
+
+    ZeroTriangle(triangle);
 
     int y = triangle.size();
     for (int i = 0; i < y; i++)
     {
-        int x = triangle[i].size();
-        for (int j = 0; j < x; j++)
+        //std::vector<int> TempVector;
+        if (i==0) //첫번째 예외처리
         {
-            std::cout << triangle[i][j];
+            continue;
+
         }
-        std::cout << std::endl;
+        int x = triangle[i].size() - 1; //끝 0 예외처리
+        for (int j = 1; j < x; j++)     //시작 0 예외처리
+        {
+            if (triangle[i-1][j-1] < triangle[i-1][j])
+            {
+                triangle[i][j] = triangle[i][j] + triangle[i - 1][j];
+            }
+            else
+            {
+                triangle[i][j] = triangle[i][j] + triangle[i - 1][j - 1];
+            }
+        }
     }
+
+    answer = FindMaxNumber(triangle);
 
     return answer;
 }
 
+void PrintVector(std::vector<std::vector<int>> Intriangle)
+{
+    int y = Intriangle.size();
+    for (int i = 0; i < y; i++)
+    {
+        int x = Intriangle[i].size();
+        for (int j = 0; j < x; j++)
+        {
+            std::cout << Intriangle[i][j];
+        }
+        std::cout << std::endl;
+    }
+}
+
+void ZeroTriangle(std::vector<std::vector<int>> &Intriangle)
+{
+    int y = Intriangle.size();
+    for (int i = 0; i < y; i++)
+    {
+        Intriangle[i].insert(Intriangle[i].begin(), 0); //맨 앞에 0 추가
+        Intriangle[i].insert(Intriangle[i].end(), 0);                     //맨 뒤에 0 추가
+    }
+}
+
+int FindMaxNumber(std::vector<std::vector<int>>& Intriangle)
+{
+    int y = Intriangle.size() - 1;
+    int x = Intriangle[y].size();
+    int Max = 0;
+
+    for (int i = 0; i < x; i++)
+    {
+        if (Max < Intriangle[y][i])
+        {
+            Max = Intriangle[y][i];
+        }
+    }
+
+    return Max;
+}
